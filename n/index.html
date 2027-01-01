@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Woty</title>
+<style>
+body{background:#fff;color:#1d2430;font:16px/1.6 system-ui,sans-serif;max-width:360px;margin:0 auto;padding:64px 24px;text-align:center}
+h1{font-size:24px}a{display:block;background:#1d5fd1;color:#fff;text-decoration:none;border-radius:12px;padding:16px;font-weight:600;margin:24px 0}
+small{color:#667}
+</style>
+</head>
+<body>
+<h1 id="title">A note was shared with you</h1>
+<a id="open" href="#" hidden>Open in Woty</a>
+<small id="hint">Woty must be installed on this device.</small>
+<script>
+// The note stays in the part of the address after '#', which browsers never send to a server
+const data=location.hash.slice(1),tr=(navigator.language||'').startsWith('tr'),$=id=>document.getElementById(id);
+if(tr){document.documentElement.lang='tr';$('title').textContent='Seninle bir not paylaşıldı';$('open').textContent="Woty'de aç";$('hint').textContent='Bu cihazda Woty yüklü olmalı.'}
+if(/^[zp][A-Za-z0-9_-]+$/.test(data)){$('open').href='woty://n?d='+data;$('open').hidden=false}
+else{$('title').textContent=tr?'Bu bağlantı eksik ya da bozuk':'This link is incomplete or broken';$('hint').textContent=''}
+</script>
+</body>
+</html>
